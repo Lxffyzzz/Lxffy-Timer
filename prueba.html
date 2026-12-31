@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lxffy Timer (prueba)</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;background:#1b1450;color:#fff;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:1.5rem;box-sizing:border-box}
+  h1{margin:0;font-size:1.6rem}
+  p{margin:0;color:#b9b6e8;font-size:1rem;max-width:22rem}
+  a.btn{display:block;padding:1.1rem 2rem;border-radius:18px;background:linear-gradient(#ffe04d,#ffb800);color:#0d1030;font-weight:800;font-size:1.4rem;text-decoration:none;border:3px solid #0d1030;box-shadow:0 5px 0 #0d1030}
+</style>
+</head>
+<body>
+  <h1 id="t">Poniendo tu alarma…</h1>
+  <a class="btn" id="b" href="#">⏰ Poner alarma</a>
+  <p>Si Safari pregunta "Open in Shortcuts?", toca <b>Open</b>. Luego regresa a Lxffy Main.</p>
+<script>
+  var m = parseInt(new URLSearchParams(location.search).get('m'), 10);
+  if (!(m > 0 && m < 600)) m = 15;
+  // prueba (31-dic): al terminar el atajo vuelve a Lxffy Main por su enlace, para ver si la app de Claude quita esta página
+  var volver = new URLSearchParams(location.search).get('v') === 'c' ? 'claude://' : 'https://claude.ai/artifact/VaGug1eMxZw8GSQv5dxJMq';
+  var url = 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent('Lxffy Timer') + '&input=text&text=' + m + '&x-success=' + encodeURIComponent(volver);
+  document.getElementById('t').textContent = 'Alarma de ' + m + ' min';
+  document.getElementById('b').href = url;
+  document.getElementById('b').textContent = '⏰ Poner alarma de ' + m + ' min';
+  setTimeout(function(){ location.href = url; }, 300);
+</script>
+</body>
+</html>
