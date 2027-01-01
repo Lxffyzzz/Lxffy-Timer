@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Lxffy Main",
+    "slug": "lxffy-main",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#1b1450",
+    "splash": { "backgroundColor": "#1b1450" },
+    "ios": {
+      "bundleIdentifier": "com.lxffy.main",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSAlarmKitUsageDescription": "Para que suene la alarma de cada paso de Lxffy Main.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      ["expo-build-properties", { "ios": { "deploymentTarget": "16.4" } }],
+      "expo-notifications"
+    ]
+  }
+}

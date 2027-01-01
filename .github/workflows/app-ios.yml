@@ -1,0 +1,37 @@
+# Arma la app «Lxffy Main» para iPhone SIN firmar (.ipa). La firma la pone SideStore en el iPhone con el Apple ID gratis de Kevin.
+name: App iPhone (sin firmar)
+on:
+  push:
+    paths: ['app/**', '.github/workflows/app-ios.yml']
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: xcodebuild -version
+      - run: npm ci
+      - run: npx expo prebuild -p ios --no-install
+        env:
+          EXPO_OFFLINE: 1
+      - run: cd ios && pod install
+      - run: >
+          xcodebuild -workspace ios/LxffyMain.xcworkspace -scheme LxffyMain -configuration Release
+          -sdk iphoneos -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/app.xcarchive" archive
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -60
+          ; test -d "$RUNNER_TEMP/app.xcarchive/Products/Applications"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP"/app.xcarchive/Products/Applications/*.app "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP" && zip -qry LxffyMain.ipa Payload && ls -la LxffyMain.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LxffyMain-ipa
+          path: ${{ runner.temp }}/LxffyMain.ipa
