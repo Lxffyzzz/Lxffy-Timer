@@ -14,16 +14,20 @@
 <body>
   <h1 id="t">Poniendo tu alarma…</h1>
   <a class="btn" id="b" href="#">⏰ Poner alarma</a>
-  <p>Si Safari pregunta "Open in Shortcuts?", toca <b>Open</b>. Luego regresa a Lxffy Main.</p>
+  <p id="ay">Si Safari pregunta "Open in Shortcuts?", toca <b>Open</b>. Luego regresa a Lxffy Main.</p>
 <script>
   var m = parseInt(new URLSearchParams(location.search).get('m'), 10);
   if (!(m > 0 && m < 600)) m = 15;
   // prueba (31-dic): al terminar el atajo vuelve a Lxffy Main por su enlace, para ver si la app de Claude quita esta página
   var volver = new URLSearchParams(location.search).get('v') === 'c' ? 'claude://' : 'https://claude.ai/artifact/VaGug1eMxZw8GSQv5dxJMq';
-  var url = 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent('Lxffy Timer') + '&input=text&text=' + m + '&x-success=' + encodeURIComponent(volver);
+  // 1-ene (Kevin): si abre Lxffy Main desde su icono de la pantalla de inicio (v=n), la vuelta por enlace le abría otra copia en Safari.
+  // Sin x-success, Atajos se queda al terminar y se vuelve con «◀ Lxffy Main» arriba a la izquierda.
+  var sinVuelta = new URLSearchParams(location.search).get('v') === 'n';
+  var url = 'shortcuts://x-callback-url/run-shortcut?name=' + encodeURIComponent('Lxffy Timer') + '&input=text&text=' + m + (sinVuelta ? '' : '&x-success=' + encodeURIComponent(volver));
   document.getElementById('t').textContent = 'Alarma de ' + m + ' min';
   document.getElementById('b').href = url;
   document.getElementById('b').textContent = '⏰ Poner alarma de ' + m + ' min';
+  if (sinVuelta) document.getElementById('ay').innerHTML = 'Cuando suene el atajo, toca <b>◀ Lxffy Main</b> arriba a la izquierda y luego la <b>X</b>.';
   setTimeout(function(){ location.href = url; }, 300);
 </script>
 </body>
